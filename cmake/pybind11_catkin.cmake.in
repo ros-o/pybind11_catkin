@@ -1,5 +1,11 @@
 cmake_minimum_required(VERSION 3.12)
 
+# using pybind11_add_module requires Development component in addition to Interpreter,
+# but we do not let it pull it in by itself, see https://github.com/pybind/pybind11/issues/5472
+if(NOT COMMAND python_add_library)
+find_package(Python ${PYTHON_VERSION} COMPONENTS Development REQUIRED)
+endif()
+
 set(PYBIND11_PYTHON_VERSION ${PYTHON_VERSION_STRING})
 find_package(pybind11 @PYBIND11_MINIMUM_REQUIRED_VERSION@ REQUIRED)
 
